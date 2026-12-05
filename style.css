@@ -1,0 +1,124 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+	line-height: 1.65;
+	color: #000000;        /*สีตัวอักษรที่แสดงผลในส่วนของเนื้อหาเว็บ*/
+	background: #f3e5f5;    /*สีพื้นหลังของตัวเว็บ*/
+}
+header, footer {
+	padding: 1rem;
+	color: #000000;   
+	background: #e1bee7;   /*สีพื้นหลังของส่วนหัวเว็บและท้ายเว็บ*/
+}
+.site-name {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+	font-weight: bold;
+}
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+nav a {
+	display: block;
+	padding: 0.35rem 0.75rem;
+	color: #000000;   /*สีตัวอักษรบนเมนู*/
+	border-radius: 0.35rem;
+	text-decoration: none;
+}
+nav a:hover, nav a[aria-current="page"], nav a.active {
+	background: #ce93d8;   /*พื้นหลังของเมนูเมื่อเอาเมาส์ไปวางชี้*/
+	color: #000000;
+}
+a:focus-visible {
+	outline: 3px solid #c67400;
+	outline-offset: 3px;
+}
+main {
+	width: min(92%, 56rem);
+	margin: 2rem auto;
+}
+.card {
+	margin: 1rem 0;
+	padding: 1rem;
+	border: 1px solid #d1e2d7;
+	border-radius: 0.75rem;
+	background: #ffe0b2;  /*สีพื้นหลังของกรอบcard*/
+}
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+}
+.button {
+	display: inline-block;
+	padding: 0.6rem 1rem;
+	border-radius: 0.35rem;
+	background: #ab47bc;  /*สีของปุ่ม*/
+	color: white;
+	text-decoration: none;
+}
+
+/* ทำให้รูปภาพในการ์ดขยายเต็มความกว้างและขนาดเท่ากันทุกใบ */
+.card img {
+	width: 100%;
+	height: 800px;      /* ปรับความสูงได้ตามต้องการ เช่น 300px หรือ 400px */
+	object-fit: cover;   /* ตัดส่วนเกินอัตโนมัติโดยรูปไม่ยืดหรือเบี้ยว */
+	border-radius: 0.5rem;
+}
+
+/* ส่วนสไลด์รูปภาพที่แทรกเพิ่มเข้ามา */
+.slider-box {
+	max-width: 42rem;
+	margin: 1.5rem auto;
+}
+.slides {
+	position: relative;
+	width: 100%;
+	height: 340px;
+	border-radius: 0.75rem;
+	overflow: hidden;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	background: #FFF3D7;
+}
+.slide {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: none;
+	border-radius: 0;
+}
+.slide.active {
+	display: block;
+	animation: fadeSlide 0.5s ease-in-out;
+}
+@keyframes fadeSlide {
+	from { opacity: 0.4; }
+	to { opacity: 1; }
+}
+.dots {
+	margin-top: 0.75rem;
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+}
+.dot {
+	width: 10px;
+	height: 10px;
+	background: #ffffff;
+	border: 1px solid #174c3c;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 0.25s;
+}
+.dot.active {
+	background: #174c3c;
+}

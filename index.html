@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>หน้าแรก | เที่ยวบ้านเรา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <p class="site-name">เที่ยวบ้านเรา</p>
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html" class="active">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+        <p class="subtitle">สถานที่ท่องเที่ยวจังหวัดประจวบคีรีขันธ์</p>
+
+        <!-- ส่วนสไลด์รูปภาพ 4 รูป -->
+        <div class="slider-box">
+            <div class="slides">
+                <!-- เปลี่ยนชื่อไฟล์รูปทั้ง 4 รูปให้ตรงกับในโฟลเดอร์ images -->
+                <img src="images/aomanow.jpg" alt="อ่าวมะนาว" class="slide active">
+                <img src="images/Kaow.jpg" alt="เขาช่องกระจก" class="slide">
+               <img src="images/KLM.jpg" alt="สถานที่ท่องเที่ยวที่ 4" class="slide">
+               <img src="images/lukmuang.jpg" alt="ศาลหลักเมือง" class="slide">
+             
+              </div>
+
+            <!-- จุดไข่ปลา 4 จุด ตรงกับจำนวนสไลด์ -->
+            <div class="dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+            <p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+            <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>นางสาวพรรณนารา เพ็ชรสี่หมื่น 018   ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+
+            slideIndex = (n + slides.length) % slides.length;
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }
+
+        function currentSlide(n) {
+            showSlide(n);
+        }
+
+        setInterval(() => {
+            showSlide(slideIndex + 1);
+        }, 4000);
+    </script>
+</body>
+</html>
